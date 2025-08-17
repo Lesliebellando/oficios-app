@@ -1,0 +1,54 @@
+# Plataforma Virtual de Oficios — UNNE
+
+> **Estado del proyecto:** Etapa inicial (MVP).  
+> **Repositorio:** Estructura mínima para comenzar (carpetas `frontend/` y `backend/`).
+
+## Descripción
+La **Plataforma Virtual de Oficios** es un sistema web que centraliza la oferta de servicios de oficios (plomería, electricidad, albañilería, entre otros) para una región determinada. Permite que trabajadores/as creen perfiles profesionales —con datos personales básicos, información de contacto y CV— y que potenciales clientes busquen, filtren y contacten proveedores de manera simple y segura.
+
+Proyecto académico desarrollado para la **Universidad Nacional del Nordeste (UNNE)**.
+
+## Objetivos
+
+### Objetivo general
+Diseñar e implementar una plataforma web que facilite el **encuentro eficiente** entre oferentes de oficios y personas que demandan esos servicios, promoviendo la **inclusión laboral** y la **trazabilidad** de las contrataciones.
+
+### Objetivos específicos
+1. Implementar **registro y autenticación** de usuarios/as por correo electrónico.
+2. Habilitar **perfiles profesionales** con datos básicos, especialidades, disponibilidad, zona de trabajo y adjunto de CV/portafolio.
+3. Ofrecer **búsqueda y filtrado** por oficio, localidad, experiencia y/o calificación.
+4. Facilitar **contacto seguro** entre partes (mensajería básica o derivación a medios de contacto).
+5. Incorporar **valoraciones y reseñas** posteriores a la contratación (iteración futura).
+6. Proveer **panel de administración** para la gestión de usuarios/as y contenidos (iteración futura).
+7. Aplicar **buenas prácticas de seguridad** (protección de datos, validaciones, roles y permisos).
+8. Mantener una **arquitectura modular** que permita escalar y dar mantenimiento.
+
+## Alcance (MVP)
+- Alta/Baja/Modificación de usuarios/as (oferentes y solicitantes).
+- Creación/edición de perfil de oficio con foto, descripción, especialidades y CV (PDF).
+- Listado y detalle de perfiles.
+- Búsqueda y filtros básicos (oficio, localidad).
+- Formulario de contacto (envío de email o visibilidad de medios de contacto).
+- Términos y condiciones + Política de privacidad.
+
+> **Fuera de alcance del MVP:** pasarela de pagos, calendarización avanzada, chat en tiempo real, geolocalización precisa, app móvil (para roadmap).
+
+## Estructura del repositorio
+
+
+## Tecnologías (a confirmar)
+- **Frontend:** (a definir: p. ej., HTML/CSS + Bootstrap, o framework SPA)
+- **Backend:** (a definir: p. ej., Python/Flask o Node.js/Express)
+- **Base de datos:** (a definir: p. ej., MySQL/PostgreSQL/SQLite)
+
+> Este README se actualizará una vez consensuado el stack con el equipo.
+
+## Contribución (flujo sugerido)
+1. Crear issue describiendo la tarea.
+2. Trabajar en una rama desde `main` usando prefijos: `feat/`, `fix/`, `docs/`.
+3. Abrir Pull Request con descripción y checklist.
+4. Revisión por pares y merge a `main`.
+
+## Contacto
+- Equipo de desarrollo: *[nombres del grupo]*  
+- Docentes: *[cátedra]* — UNNE
