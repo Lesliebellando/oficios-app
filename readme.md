@@ -52,3 +52,35 @@ Diseñar e implementar una plataforma web que facilite el **encuentro eficiente*
 ## Contacto
 - Equipo de desarrollo: *[nombres del grupo]*  
 - Docentes: *[cátedra]* — UNNE
+## Flujo de ramas (Git Flow simplificado)
+
+**Objetivo:** proteger `main` y trabajar en `develop` + ramas de tarea.
+
+### Ramas
+- **main**: protegida. Solo se mergea para releases (versiones estables). Se etiqueta con tags (`v1.0.0`).
+- **develop**: integración diaria del equipo. Base de todas las tareas.
+- **feature/***: ramas de tarea que salen de `develop` y vuelven a `develop`.
+  - Prefijos sugeridos: `feat/` (nueva func.), `fix/` (bug), `docs/`, `chore/`, `refactor/`.
+  - Ejemplos: `feat/registro-usuarios`, `fix/validacion-email`, `docs/readme`.
+
+*(Opcional)* **hotfix/*** para emergencias: salen de `main`, vuelven a `main` y se “sincronizan” con `develop`.
+
+### Reglas de PR
+1. Base del PR: **`develop`** (no a `main`).
+2. Al menos **1 review** aprobado.
+3. Resolver conversaciones antes del merge.
+4. Mensaje del PR claro y, si aplica, “Closes #ID”.
+5. Tras merge, **eliminar rama** feature.
+
+### Convenciones de commits
+- Estilo recomendado (Conventional Commits):  
+  `feat: alta de perfiles` · `fix: corregir filtro por localidad` · `docs: agregar objetivos al README`
+
+---
+
+### Setup inicial (una sola vez)
+```bash
+git switch main
+git pull origin main
+git switch -c develop
+git push -u origin develop
