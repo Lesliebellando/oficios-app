@@ -8,6 +8,8 @@ La **Plataforma Virtual de Oficios** es un sistema web que centraliza la oferta 
 
 Proyecto académico desarrollado para la **Universidad Nacional del Nordeste (UNNE)**.
 
+# Fundamentacón #: Que la Oferta de Servicios domiciliarios estén al alcance de los usuarios (no comerciantes), en una sola aplicación, distinta a Marketplace.
+
 ## Objetivos
 
 ### Objetivo general
