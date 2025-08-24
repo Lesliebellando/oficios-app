@@ -4,7 +4,7 @@
 > **Repositorio:** Estructura mínima para comenzar (carpetas `frontend/` y `backend/`).
 
 ## Descripción
-La **Plataforma Virtual de Oficios** Es un sistema web que centraliza las ofertas de servicios de oficios (plomería, electricidad, albañilería, pinturería, entre otros) para una región determinada; permitiendo que trabajadores/as creen perfiles técnicos y profesionales con datos personales básicos: número de celular, correo electrónico y CV, facilitando a potenciales clientes la búsqueda, filtrando y contactando proveedores de manera simple y segura.
+La **Plataforma Virtual de Oficios** Es un sistema web que centraliza las ofertas de servicios de oficios (plomería, electricidad, albañilería, pinturería, entre otros) para una región determinada; permitiendo que trabajadores/as creen perfiles técnicos y profesionales con datos personales básicos: especialidad, disponibilidad, zona de localización, número de celular, correo electrónico y CV, facilitando a potenciales clientes la búsqueda, filtrando y contactando proveedores de manera simple y segura.
 
 Proyecto académico desarrollado para la **Universidad Nacional del Nordeste (UNNE)**.
 
