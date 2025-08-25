@@ -10,6 +10,9 @@ Proyecto académico desarrollado para la **Universidad Nacional del Nordeste (UN
 
 # Fundamentación#: 
 Que las Ofertas de trabajos a domicilios, estén al alcance de los clientes (no comerciantes), en una sola aplicación, distinta a Indeed y Jooble AR o marketplace.
+- INDEED: Es una plataforma online líder a nivel mundial para buscar empleo, conectado a personas que buscan trabajo con empresas que ofrecen vacantes.
+- JOOBLE AR: Es la versión argentina de jooble, un motor de búsqueda de empleo global que recopila ofertas laborales de diversas fuentes para facilitar la búsqueda de trabajo a los usuarios de Argentina.
+- MARKETPLACE: Es una plataforma de comercio electrónico que actúa como intermediario entre vendedores y compradores.
 
 ### Objetivo general
 Diseñar e implementar una plataforma web que facilite el **encuentro eficiente** entre oferentes de oficios y personas que demandan esos servicios, promoviendo la **inclusión laboral** y la **trazabilidad** de las contrataciones.
