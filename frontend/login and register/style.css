@@ -235,6 +235,49 @@ transition: color 0.3s;
     grid-column: span 1; /* ocupa toda la fila en 1 columna */
   }
   }
+  @media (max-width: 900px) {
+  .login-section {
+    flex-direction: column;       /* apila panel e inputs */
+    width: 95%;                   /* ocupa casi todo el ancho */
+    height: auto;                 /* deja que crezca según contenido */
+    border-radius: 20px;          /* esquinas más suaves */
+    overflow: hidden;
+  }
+
+  .login-box,
+  .side-panel {
+    position: static;             /* quita absolute para que fluyan */
+    width: 100%;                  /* cada uno ocupa todo el ancho */
+    height: auto;
+  }
+
+  .login-box {
+    padding: 20px;
+    order: 2;                     /* formulario debajo del panel */
+  }
+
+  .side-panel {
+    padding: 20px;
+    order: 1;                     /* panel arriba */
+    text-align: center;
+  }
+
+  .login-box h1 {
+    font-size: 24px;
+  }
+
+  .box input,
+  .box select,
+  .box textarea {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .btn {
+    font-size: 14px;
+    height: 40px;
+  }
+}
 /* ==== Registro Profesional ==== */
 .register-professional .login-section.professional {
   position: relative;
