@@ -1,0 +1,62 @@
+:root{
+  --brand:#1f6b8b;        /* azul botón */
+  --brand-2:#25394a;      /* azul oscuro */
+  --pill:#f4f7fa;         /* fondo pills */
+}
+
+body{ background:#f7fbff; }
+
+
+/*Carta*/
+.brand-card{
+max-width: 500px;
+border:0;
+border-radius: 18px;
+box-shadow: 0 10px 30px rgba(252, 194, 4, 0.11);
+margin-top: 30px;
+}
+
+/*Estilo del titulo*/
+.section-title{
+color:#1b3b4a;
+font-weight:800;
+text-align: center;
+}
+
+
+/*Estilo de sección formulario*/
+.form-label{ 
+    font-weight:600;
+    color:#25394a;
+    font-size: 1.1rem;
+    border: #f99e28;
+}
+
+
+.btn-brand{
+    background:var(--brand);
+    border-color:var(--brand);
+    width: 70%;
+    margin: auto;
+    border-radius: 30px;
+}
+.btn-brand:hover{ background:var(--brand-2); border-color:var(--brand-2); }
+
+/* radios estilo pill (Tarifas) */
+.btn-pill{
+    background:var(--pill);
+    border:1.5px solid #234c83;
+    color:#f5a740;
+    border-radius: 999px;
+    padding:.5rem .9rem;
+    transition:.2s ease;
+}
+
+/*Estilo al clickear botón*/
+.btn-check:checked + .btn-pill{
+    background: #46b93b;
+    border-color: var(--brand);
+    color: var(--pill);
+    box-shadow: 0 0 0 .2rem rgba(31,107,139,.15);
+}
+
