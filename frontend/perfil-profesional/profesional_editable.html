@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editar perfil profesional — Plataforma de Oficios</title>
+  <!-- Bootstrap + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <main class="container-fluid py-4">
+    <div class="row g-4">
+      <!-- Columna izquierda: editor -->
+      <div class="col-12 col-lg-9">
+        <div class="card shadow-sm">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-3 flex-wrap mb-3">
+              <!-- Avatar circular con preview -->
+              <div class="rounded-circle overflow-hidden border border-3 border-white shadow-sm" style="width:84px;height:84px;">
+                <img id="avatarPreview" src="https://picsum.photos/seed/pro/200" class="w-100 h-100" style="object-fit:cover;object-position:center" alt="Avatar">
+              </div>
+              <div class="d-flex gap-2">
+                <label class="btn btn-outline-secondary btn-sm mb-0">
+                  <i class="bi bi-camera"></i> Cambiar foto
+                  <input id="avatarInput" type="file" accept="image/*" hidden>
+                </label>
+                <button id="btnQuitarFoto" class="btn btn-outline-danger btn-sm" type="button">
+                  <i class="bi bi-x-circle"></i> Quitar
+                </button>
+              </div>
+            </div>
+
+            <!-- Tabs -->
+            <ul class="nav nav-tabs" role="tablist">
+              <li class="nav-item">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-datos" type="button" role="tab">
+                  <i class="bi bi-person-badge"></i> Datos
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-habilidades" type="button" role="tab">
+                  <i class="bi bi-award"></i> Habilidades y certificados
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-disponibilidad" type="button" role="tab">
+                  <i class="bi bi-calendar-week"></i> Disponibilidad
+                </button>
+              </li>
+            </ul>
+
+            <div class="tab-content pt-3">
+              <!-- TAB: DATOS -->
+              <div id="tab-datos" class="tab-pane fade show active" role="tabpanel">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Nombre</label>
+                    <input id="inpNombre" class="form-control" placeholder="Ana" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Apellido</label>
+                    <input id="inpApellido" class="form-control" placeholder="García" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Email</label>
+                    <input id="inpEmail" type="email" class="form-control" placeholder="ana@example.com" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Teléfono</label>
+                    <input id="inpTelefono" class="form-control" placeholder="+54 370..." required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Oficio</label>
+                    <select id="inpOficio" class="form-select" required>
+                      <option value="">Seleccioná…</option>
+                      <option>Electricista</option>
+                      <option>Plomero/a</option>
+                      <option>Albañil</option>
+                      <option>Gasista</option>
+                      <option>Pintor/a</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Zona</label>
+                    <input id="inpZona" class="form-control" placeholder="Gran Resistencia" required>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label">Descripción</label>
+                    <textarea id="inpDescripcion" class="form-control" rows="4"
+                              placeholder="Contá brevemente tu experiencia, qué trabajos realizás, garantías, etc."></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB: HABILIDADES -->
+              <div id="tab-habilidades" class="tab-pane fade" role="tabpanel">
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label class="form-label">Habilidades</label>
+                    <div class="input-group">
+                      <input id="inpSkill" class="form-control" placeholder="Ej: Tableros, Instalaciones domiciliarias">
+                      <button id="btnAddSkill" class="btn btn-outline-primary" type="button">
+                        <i class="bi bi-plus-lg"></i> Agregar
+                      </button>
+                    </div>
+                    <div id="skillsList" class="mt-2 d-flex flex-wrap gap-2">
+                      <!-- chips -->
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <label class="form-label">Certificados / Archivos</label>
+                    <div class="input-group">
+                      <input id="inpCert" type="file" class="form-control" accept=".pdf,image/*">
+                      <button id="btnAddCert" class="btn btn-outline-primary" type="button">
+                        <i class="bi bi-upload"></i> Añadir
+                      </button>
+                    </div>
+                    <div class="table-responsive mt-2">
+                      <table class="table table-sm align-middle">
+                        <thead>
+                          <tr>
+                            <th>Archivo</th>
+                            <th class="text-end">Acciones</th>
+                          </tr>
+                        </thead>
+                        <tbody id="certTable">
+                          <!-- filas -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB: DISPONIBILIDAD -->
+              <div id="tab-disponibilidad" class="tab-pane fade" role="tabpanel">
+                <p class="text-muted small mb-2"><i class="bi bi-info-circle"></i> Elegí los días en los que atendés.</p>
+                <div class="row g-3">
+                  <div class="col-12 d-flex flex-wrap gap-3">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" value="1" id="d1" checked>
+                      <label class="form-check-label" for="d1">Lunes</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" value="2" id="d2" checked>
+                      <label class="form-check-label" for="d2">Martes</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" value="3" id="d3" checked>
+                      <label class="form-check-label" for="d3">Miércoles</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" value="4" id="d4" checked>
+                      <label class="form-check-label" for="d4">Jueves</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" value="5" id="d5" checked>
+                      <label class="form-check-label" for="d5">Viernes</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" value="6" id="d6" checked>
+                      <label class="form-check-label" for="d6">Sábado</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" value="0" id="d0">
+                      <label class="form-check-label" for="d0">Domingo</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <hr class="my-4">
+            <div class="d-flex gap-2">
+              <button id="btnGuardar" class="btn btn-primary" type="button">
+                <i class="bi bi-check2-circle"></i> Guardar cambios
+              </button>
+              <button id="btnDescartar" class="btn btn-outline-secondary" type="button">
+                Descartar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna derecha: preview -->
+      <div class="col-12 col-lg-3">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <div class="rounded-circle overflow-hidden border" style="width:56px;height:56px;">
+                <img id="previewAvatarSmall" src="https://picsum.photos/seed/pro/200" class="w-100 h-100" style="object-fit:cover;object-position:center" alt="">
+              </div>
+              <div>
+                <div id="prevNombre" class="fw-semibold">Nombre Apellido</div>
+                <div id="prevOficioZona" class="text-muted small">Oficio · Zona</div>
+              </div>
+            </div>
+            <p id="prevDesc" class="mb-2 small text-secondary">Descripción breve del profesional…</p>
+            <div id="prevSkills" class="d-flex flex-wrap gap-1">
+              <!-- badges -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index:1080">
+    <div id="toastOK" class="toast text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">Cambios guardados.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- JS mínimo para la interacción (sin backend) -->
+  <script>
+    // --- helpers preview ---
+    const $ = (sel) => document.querySelector(sel);
+
+    const inpNombre = $('#inpNombre');
+    const inpApellido = $('#inpApellido');
+    const inpOficio = $('#inpOficio');
+    const inpZona = $('#inpZona');
+    const inpDesc = $('#inpDescripcion');
+
+    const prevNombre = $('#prevNombre');
+    const prevOficioZona = $('#prevOficioZona');
+    const prevDesc = $('#prevDesc');
+
+    function refreshPreview() {
+      prevNombre.textContent = (inpNombre.value || 'Nombre') + ' ' + (inpApellido.value || 'Apellido');
+      const oficio = inpOficio.value || 'Oficio';
+      const zona   = inpZona.value || 'Zona';
+      prevOficioZona.textContent = `${oficio} · ${zona}`;
+      prevDesc.textContent = inpDesc.value || 'Descripción breve del profesional…';
+    }
+    ['input','change'].forEach(ev=>{
+      [inpNombre,inpApellido,inpOficio,inpZona,inpDesc].forEach(el=>el.addEventListener(ev, refreshPreview));
+    });
+    refreshPreview();
+
+    // --- avatar preview ---
+    const avatarInput = $('#avatarInput');
+    const avatarPreview = $('#avatarPreview');
+    const previewAvatarSmall = $('#previewAvatarSmall');
+    const btnQuitarFoto = $('#btnQuitarFoto');
+
+    avatarInput.addEventListener('change', () => {
+      const f = avatarInput.files?.[0];
+      if (!f) return;
+      const url = URL.createObjectURL(f);
+      avatarPreview.src = url;
+      previewAvatarSmall.src = url;
+    });
+    btnQuitarFoto.addEventListener('click', () => {
+      avatarInput.value = '';
+      const fallback = 'https://picsum.photos/seed/pro/200';
+      avatarPreview.src = fallback;
+      previewAvatarSmall.src = fallback;
+    });
+
+    // --- skills chips ---
+    const skillsList = $('#skillsList');
+    const prevSkills = $('#prevSkills');
+    const inpSkill = $('#inpSkill');
+    const btnAddSkill = $('#btnAddSkill');
+
+    function addSkill(text) {
+      const t = text.trim();
+      if (!t) return;
+      // chip en editor
+      const chip = document.createElement('span');
+      chip.className = 'badge text-bg-primary d-inline-flex align-items-center';
+      chip.innerHTML = `${t} <button type="button" class="btn-close btn-close-white btn-sm ms-1" aria-label="Quitar"></button>`;
+      chip.querySelector('button').addEventListener('click', () => {
+        chip.remove();
+        // quitar también de preview
+        [...prevSkills.children].find(b => b.dataset.skill === t)?.remove();
+      });
+      skillsList.appendChild(chip);
+      // badge en preview
+      const b = document.createElement('span');
+      b.className = 'badge bg-secondary-subtle text-secondary-emphasis';
+      b.dataset.skill = t;
+      b.textContent = t;
+      prevSkills.appendChild(b);
+      inpSkill.value = '';
+      inpSkill.focus();
+    }
+    btnAddSkill.addEventListener('click', () => addSkill(inpSkill.value));
+    inpSkill.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); addSkill(inpSkill.value); }
+    });
+
+    // --- certificados tabla ---
+    const inpCert = $('#inpCert');
+    const btnAddCert = $('#btnAddCert');
+    const certTable = $('#certTable');
+
+    btnAddCert.addEventListener('click', () => {
+      const f = inpCert.files?.[0];
+      if (!f) return;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><i class="bi bi-file-earmark-text me-1"></i> ${f.name}</td>
+        <td class="text-end">
+          <button type="button" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+        </td>`;
+      tr.querySelector('button').addEventListener('click', () => tr.remove());
+      certTable.appendChild(tr);
+      inpCert.value = '';
+    });
+
+    // --- guardar / descartar (solo UI) ---
+    const toastOK = bootstrap.Toast.getOrCreateInstance($('#toastOK'), { delay: 2500 });
+    $('#btnGuardar').addEventListener('click', () => {
+      // validación mínima
+      if (!inpNombre.value || !inpApellido.value || !inpEmail.value || !inpTelefono.value || !inpOficio.value || !inpZona.value) {
+        alert('Completá los campos obligatorios.');
+        return;
+      }
+      toastOK.show();
+    });
+    $('#btnDescartar').addEventListener('click', () => {
+      if (confirm('¿Descartar cambios no guardados?')) location.reload();
+    });
+  </script>
+</body>
+</html>
